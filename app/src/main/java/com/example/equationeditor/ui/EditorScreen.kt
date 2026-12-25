@@ -175,7 +175,7 @@ fun EditorScreen(
     fun exportPng(scale: Float, transparent: Boolean) {
         if (source.text.isBlank()) return
         scope.launch {
-            val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text, scale)
+            val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", scale)
             if (rendered == null) {
                 toast(context.getString(R.string.export_failed))
             } else {
@@ -190,7 +190,7 @@ fun EditorScreen(
     fun exportPdf() {
         if (source.text.isBlank()) return
         scope.launch {
-            val bmp = OffscreenEquationRenderer.renderToBitmap(context, source.text, 2f)
+            val bmp = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", 2f)
             if (bmp == null) {
                 toast(context.getString(R.string.export_failed))
             } else {
@@ -203,7 +203,7 @@ fun EditorScreen(
     fun copyImage() {
         if (source.text.isBlank()) return
         scope.launch {
-            val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text, 2f)
+            val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", 2f)
             if (rendered == null) {
                 toast(context.getString(R.string.export_failed))
             } else {
@@ -219,7 +219,7 @@ fun EditorScreen(
     fun shareImage() {
         if (source.text.isBlank()) return
         scope.launch {
-            val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text, 2f)
+            val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", 2f)
             if (rendered == null) {
                 toast(context.getString(R.string.export_failed))
             } else {
