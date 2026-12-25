@@ -1,0 +1,71 @@
+<resources>
+    <string name="app_name">公式编辑器</string>
+
+    <string name="cat_functions">函数</string>
+    <string name="cat_functions2">极限·算子</string>
+    <string name="cat_greek">希腊字母</string>
+    <string name="cat_operators">运算符·关系</string>
+    <string name="cat_arrows">箭头</string>
+    <string name="cat_brackets">括号</string>
+    <string name="cat_structures">常用结构</string>
+    <string name="cat_colors">颜色</string>
+    <string name="cat_fonts">字体</string>
+    <string name="cat_sizes">字号</string>
+
+    <string name="struct_frac">分式</string>
+    <string name="struct_sqrt">根号</string>
+    <string name="struct_nthroot">n 次根</string>
+    <string name="struct_sup">上标</string>
+    <string name="struct_sub">下标</string>
+    <string name="struct_sum">求和</string>
+    <string name="struct_prod">连乘</string>
+    <string name="struct_int">积分</string>
+    <string name="struct_iint">二重积分</string>
+    <string name="struct_limit">极限</string>
+    <string name="struct_matrix">矩阵</string>
+    <string name="struct_cases">方程组</string>
+    <string name="struct_aligned">多行对齐</string>
+    <string name="struct_text">文本</string>
+    <string name="struct_space">空格</string>
+    <string name="struct_newline">换行</string>
+
+    <string name="color_red">红</string>
+    <string name="color_green">绿</string>
+    <string name="color_blue">蓝</string>
+    <string name="color_yellow">黄</string>
+    <string name="color_cyan">青</string>
+    <string name="color_magenta">品红</string>
+    <string name="color_teal">蓝绿</string>
+    <string name="color_purple">紫</string>
+    <string name="color_darkblue">深蓝</string>
+    <string name="color_darkred">深红</string>
+    <string name="color_orange">橙</string>
+    <string name="color_darkorange">深橙</string>
+    <string name="color_pink">粉</string>
+    <string name="color_darkgreen">深绿</string>
+    <string name="color_orchid">兰花紫</string>
+
+    <string name="action_copy">复制</string>
+    <string name="action_clear">清空</string>
+    <string name="action_export">导出</string>
+    <string name="action_copy_source">复制 LaTeX</string>
+
+    <string name="export_png_transparent_2x">透明 PNG（高清 2x）</string>
+    <string name="export_png_transparent_3x">透明 PNG（超清 3x）</string>
+    <string name="export_png_white">白底 PNG</string>
+    <string name="export_pdf">PDF</string>
+    <string name="export_copy_image">复制图片</string>
+    <string name="export_share">分享图片</string>
+
+    <string name="hint_source">在此输入 LaTeX，例如 \frac{1}{2}</string>
+    <string name="error_label">错误</string>
+
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_brightness">主题</string>
+
+    <string name="saved">已保存</string>
+    <string name="copied">已复制</string>
+    <string name="export_failed">导出失败</string>
+</resources>

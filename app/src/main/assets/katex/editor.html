@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="katex.min.css">
+<script src="katex.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  #wrap { display: inline-block; padding: 6px; }
+  #eq { display: inline-block; font-size: 22px; line-height: 1.3; color: #000000; }
+  .katex { font-size: 1em; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="eq"></div></div>
+<script>
+  var lastGood = '';
+
+  function render(tex, fontSize, color) {
+    var el = document.getElementById('eq');
+    try {
+      var html = katex.renderToString(tex, {
+        throwOnError: true,
+        displayMode: true,
+        output: 'htmlAndMathml',
+        strict: 'ignore'
+      });
+      el.style.fontSize = (fontSize || 22) + 'px';
+      if (color) { el.style.color = color; }
+      el.innerHTML = html;
+      lastGood = html;
+      AndroidBridge.onRenderResult(true, Math.round(el.offsetWidth), Math.round(el.offsetHeight));
+    } catch (e) {
+      if (lastGood) { el.innerHTML = lastGood; } else { el.innerHTML = ''; }
+      AndroidBridge.onRenderError(String((e && e.message) ? e.message : e));
+    }
+  }
+
+  function clearEq() {
+    document.getElementById('eq').innerHTML = '';
+    lastGood = '';
+    AndroidBridge.onRenderResult(false, 0, 0);
+  }
+
+  // Renders for export and reports the equation's bounding box (in CSS px).
+  function renderForExport(tex, fontSize) {
+    var el = document.getElementById('eq');
+    try {
+      var html = katex.renderToString(tex, {
+        throwOnError: true,
+        displayMode: true,
+        output: 'htmlAndMathml',
+        strict: 'ignore'
+      });
+      el.style.fontSize = (fontSize || 22) + 'px';
+      el.style.color = '#000000';
+      el.innerHTML = html;
+      var r = el.getBoundingClientRect();
+      var pad = 6;
+      var rightPad = Math.max(6, Math.round((fontSize || 22) * 0.1 + r.width * 0.02));
+      AndroidBridge.onRect(
+        Math.round(r.left) - pad,
+        Math.round(r.top) - pad,
+        Math.round(r.width) + pad + rightPad,
+        Math.round(r.height) + pad * 2
+      );
+    } catch (e) {
+      AndroidBridge.onRenderError(String((e && e.message) ? e.message : e));
+    }
+  }
+</script>
+</body>
+</html>

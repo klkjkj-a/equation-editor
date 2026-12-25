@@ -1,0 +1,71 @@
+<resources>
+    <string name="app_name">EquationEditor</string>
+
+    <string name="cat_functions">Functions</string>
+    <string name="cat_functions2">Limits &amp; Operators</string>
+    <string name="cat_greek">Greek</string>
+    <string name="cat_operators">Operators &amp; Relations</string>
+    <string name="cat_arrows">Arrows</string>
+    <string name="cat_brackets">Brackets</string>
+    <string name="cat_structures">Structures</string>
+    <string name="cat_colors">Colors</string>
+    <string name="cat_fonts">Fonts</string>
+    <string name="cat_sizes">Sizes</string>
+
+    <string name="struct_frac">Fraction</string>
+    <string name="struct_sqrt">Square root</string>
+    <string name="struct_nthroot">nth root</string>
+    <string name="struct_sup">Superscript</string>
+    <string name="struct_sub">Subscript</string>
+    <string name="struct_sum">Sum</string>
+    <string name="struct_prod">Product</string>
+    <string name="struct_int">Integral</string>
+    <string name="struct_iint">Double integral</string>
+    <string name="struct_limit">Limit</string>
+    <string name="struct_matrix">Matrix</string>
+    <string name="struct_cases">Cases</string>
+    <string name="struct_aligned">Aligned</string>
+    <string name="struct_text">Text</string>
+    <string name="struct_space">Space</string>
+    <string name="struct_newline">Newline</string>
+
+    <string name="color_red">Red</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_darkblue">Dark blue</string>
+    <string name="color_darkred">Dark red</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_darkorange">Dark orange</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_darkgreen">Dark green</string>
+    <string name="color_orchid">Orchid</string>
+
+    <string name="action_copy">Copy</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_export">Export</string>
+    <string name="action_copy_source">Copy LaTeX</string>
+
+    <string name="export_png_transparent_2x">Transparent PNG (2x)</string>
+    <string name="export_png_transparent_3x">Transparent PNG (3x)</string>
+    <string name="export_png_white">White PNG</string>
+    <string name="export_pdf">PDF</string>
+    <string name="export_copy_image">Copy image</string>
+    <string name="export_share">Share image</string>
+
+    <string name="hint_source">Type LaTeX here, e.g. \frac{1}{2}</string>
+    <string name="error_label">Error</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_brightness">Theme</string>
+
+    <string name="saved">Saved</string>
+    <string name="copied">Copied</string>
+    <string name="export_failed">Export failed</string>
+</resources>
