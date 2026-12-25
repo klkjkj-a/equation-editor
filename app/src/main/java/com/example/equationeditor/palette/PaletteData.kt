@@ -95,6 +95,11 @@ object PaletteData {
         PaletteEntry("∋", "\\ni "), PaletteEntry("⊂", "\\subset "),
         PaletteEntry("⊃", "\\supset "), PaletteEntry("⊆", "\\subseteq "),
         PaletteEntry("⊇", "\\supseteq "),
+        PaletteEntry("⊊", "\\subsetneq "), PaletteEntry("⊋", "\\supsetneq "),
+        PaletteEntry("⊈", "\\nsubseteq "), PaletteEntry("⊉", "\\nsupseteq "),
+        PaletteEntry("∩", "\\cap "), PaletteEntry("∪", "\\cup "),
+        PaletteEntry("∁", "\\complement "), PaletteEntry("∖", "\\setminus "),
+        PaletteEntry("⋂", "\\bigcap "), PaletteEntry("⋃", "\\bigcup "),
         PaletteEntry("∞", "\\infty "), PaletteEntry("∂", "\\partial "),
         PaletteEntry("∇", "\\nabla "), PaletteEntry("∀", "\\forall "),
         PaletteEntry("∃", "\\exists "), PaletteEntry("∄", "\\nexists "),
@@ -102,7 +107,9 @@ object PaletteData {
         PaletteEntry("∧", "\\wedge "), PaletteEntry("∨", "\\vee "),
         PaletteEntry("¬", "\\neg "), PaletteEntry("⊕", "\\oplus "),
         PaletteEntry("⊗", "\\otimes "), PaletteEntry("∴", "\\therefore "),
-        PaletteEntry("∵", "\\because ")
+        PaletteEntry("∵", "\\because "),
+        PaletteEntry("⊥", "\\perp "), PaletteEntry("∥", "\\parallel "),
+        PaletteEntry("∠", "\\angle "), PaletteEntry("≅", "\\cong ")
     )
 
     private val arrows = listOf(
