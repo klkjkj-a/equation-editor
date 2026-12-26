@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.equationeditor.R
 import com.example.equationeditor.export.EquationExporter
+import com.example.equationeditor.palette.PaletteCategory
 import com.example.equationeditor.palette.PaletteData
 import com.example.equationeditor.palette.PaletteEntry
 import com.example.equationeditor.palette.Snippet
@@ -332,7 +333,7 @@ fun EditorScreen(
                             onInsert = { insertSnippet(it) },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(240.dp)
+                                .weight(1.5f)
                         )
                     }
                 }
@@ -387,19 +388,10 @@ private fun PalettePanel(
     modifier: Modifier = Modifier
 ) {
     val categories = PaletteData.categories
+    val half = (categories.size + 1) / 2
     Column(modifier) {
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            itemsIndexed(categories) { index, category ->
-                FilterChip(
-                    selected = index == selectedCategory,
-                    onClick = { onSelectCategory(index) },
-                    label = { Text(stringResource(category.titleRes)) }
-                )
-            }
-        }
+        CategoryRow(categories.take(half), 0, selectedCategory, onSelectCategory)
+        CategoryRow(categories.drop(half), half, selectedCategory, onSelectCategory)
         val entries = categories.getOrElse(selectedCategory) { categories.first() }.entries
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 92.dp),
@@ -413,6 +405,28 @@ private fun PalettePanel(
             items(entries) { entry ->
                 PaletteButton(entry, onInsert)
             }
+        }
+    }
+}
+
+@Composable
+private fun CategoryRow(
+    categories: List<PaletteCategory>,
+    offset: Int,
+    selectedCategory: Int,
+    onSelectCategory: (Int) -> Unit
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        itemsIndexed(categories) { i, category ->
+            val index = offset + i
+            FilterChip(
+                selected = index == selectedCategory,
+                onClick = { onSelectCategory(index) },
+                label = { Text(stringResource(category.titleRes)) }
+            )
         }
     }
 }
