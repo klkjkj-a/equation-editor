@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.equationeditor.R
 import com.example.equationeditor.export.EquationExporter
-import com.example.equationeditor.palette.PaletteCategory
 import com.example.equationeditor.palette.PaletteData
 import com.example.equationeditor.palette.PaletteEntry
 import com.example.equationeditor.palette.Snippet
@@ -160,7 +159,10 @@ fun EditorScreen(
     }
 
     fun copySource() {
-        if (source.text.isBlank()) return
+        if (source.text.isBlank()) {
+            toast(context.getString(R.string.empty_input))
+            return
+        }
         EquationExporter.copyTextToClipboard(
             context,
             source.text,
@@ -174,7 +176,10 @@ fun EditorScreen(
     }
 
     fun exportPng(scale: Float, transparent: Boolean) {
-        if (source.text.isBlank()) return
+        if (source.text.isBlank()) {
+            toast(context.getString(R.string.empty_input))
+            return
+        }
         scope.launch {
             val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", scale)
             if (rendered == null) {
@@ -189,7 +194,10 @@ fun EditorScreen(
     }
 
     fun exportPdf() {
-        if (source.text.isBlank()) return
+        if (source.text.isBlank()) {
+            toast(context.getString(R.string.empty_input))
+            return
+        }
         scope.launch {
             val bmp = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", 2f)
             if (bmp == null) {
@@ -202,7 +210,10 @@ fun EditorScreen(
     }
 
     fun copyImage() {
-        if (source.text.isBlank()) return
+        if (source.text.isBlank()) {
+            toast(context.getString(R.string.empty_input))
+            return
+        }
         scope.launch {
             val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", 2f)
             if (rendered == null) {
@@ -218,7 +229,10 @@ fun EditorScreen(
     }
 
     fun shareImage() {
-        if (source.text.isBlank()) return
+        if (source.text.isBlank()) {
+            toast(context.getString(R.string.empty_input))
+            return
+        }
         scope.launch {
             val rendered = OffscreenEquationRenderer.renderToBitmap(context, source.text + "\\quad", 2f)
             if (rendered == null) {
@@ -389,9 +403,31 @@ private fun PalettePanel(
 ) {
     val categories = PaletteData.categories
     val half = (categories.size + 1) / 2
+    val first = categories.take(half)
+    val second = categories.drop(half)
     Column(modifier) {
-        CategoryRow(categories.take(half), 0, selectedCategory, onSelectCategory)
-        CategoryRow(categories.drop(half), half, selectedCategory, onSelectCategory)
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            itemsIndexed(first) { i, firstCategory ->
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FilterChip(
+                        selected = i == selectedCategory,
+                        onClick = { onSelectCategory(i) },
+                        label = { Text(stringResource(firstCategory.titleRes)) }
+                    )
+                    second.getOrNull(i)?.let { secondCategory ->
+                        val index = half + i
+                        FilterChip(
+                            selected = index == selectedCategory,
+                            onClick = { onSelectCategory(index) },
+                            label = { Text(stringResource(secondCategory.titleRes)) }
+                        )
+                    }
+                }
+            }
+        }
         val entries = categories.getOrElse(selectedCategory) { categories.first() }.entries
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 92.dp),
@@ -405,28 +441,6 @@ private fun PalettePanel(
             items(entries) { entry ->
                 PaletteButton(entry, onInsert)
             }
-        }
-    }
-}
-
-@Composable
-private fun CategoryRow(
-    categories: List<PaletteCategory>,
-    offset: Int,
-    selectedCategory: Int,
-    onSelectCategory: (Int) -> Unit
-) {
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        itemsIndexed(categories) { i, category ->
-            val index = offset + i
-            FilterChip(
-                selected = index == selectedCategory,
-                onClick = { onSelectCategory(index) },
-                label = { Text(stringResource(category.titleRes)) }
-            )
         }
     }
 }
