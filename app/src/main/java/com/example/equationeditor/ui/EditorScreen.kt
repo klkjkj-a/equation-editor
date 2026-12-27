@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,11 +19,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -405,24 +406,36 @@ private fun PalettePanel(
     val half = (categories.size + 1) / 2
     val first = categories.take(half)
     val second = categories.drop(half)
+    val gridState = rememberLazyGridState()
+
+    LaunchedEffect(selectedCategory) {
+        gridState.scrollToItem(0)
+    }
+
     Column(modifier) {
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 8.dp, vertical = 2.dp)
         ) {
-            itemsIndexed(first) { i, firstCategory ->
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    FilterChip(
-                        selected = i == selectedCategory,
-                        onClick = { onSelectCategory(i) },
-                        label = { Text(stringResource(firstCategory.titleRes)) }
-                    )
-                    second.getOrNull(i)?.let { secondCategory ->
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    first.forEachIndexed { i, category ->
+                        FilterChip(
+                            selected = i == selectedCategory,
+                            onClick = { onSelectCategory(i) },
+                            label = { Text(stringResource(category.titleRes)) }
+                        )
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    second.forEachIndexed { i, category ->
                         val index = half + i
                         FilterChip(
                             selected = index == selectedCategory,
                             onClick = { onSelectCategory(index) },
-                            label = { Text(stringResource(secondCategory.titleRes)) }
+                            label = { Text(stringResource(category.titleRes)) }
                         )
                     }
                 }
@@ -430,6 +443,7 @@ private fun PalettePanel(
         }
         val entries = categories.getOrElse(selectedCategory) { categories.first() }.entries
         LazyVerticalGrid(
+            state = gridState,
             columns = GridCells.Adaptive(minSize = 92.dp),
             modifier = Modifier
                 .fillMaxWidth()
