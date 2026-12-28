@@ -348,7 +348,7 @@ fun EditorScreen(
                             onInsert = { insertSnippet(it) },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .weight(1.5f)
+                                .weight(2f)
                         )
                     }
                 }
@@ -419,7 +419,7 @@ private fun PalettePanel(
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 8.dp, vertical = 2.dp)
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     first.forEachIndexed { i, category ->
                         FilterChip(
