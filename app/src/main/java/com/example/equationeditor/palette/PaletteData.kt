@@ -50,34 +50,20 @@ object PaletteData {
     )
 
     private val greekLetters = listOf(
-        gl("alpha", "α"), gl("Alpha", "Α"),
-        gl("beta", "β"), gl("Beta", "Β"),
-        gl("gamma", "γ"), gl("Gamma", "Γ"),
-        gl("delta", "δ"), gl("Delta", "Δ"),
-        gl("epsilon", "ϵ"), gl("varepsilon", "ε"),
-        gl("zeta", "ζ"), gl("Zeta", "Ζ"),
-        gl("eta", "η"), gl("Eta", "Η"),
-        gl("theta", "θ"), gl("Theta", "Θ"),
-        gl("vartheta", "ϑ"),
-        gl("iota", "ι"), gl("Iota", "Ι"),
-        gl("kappa", "κ"), gl("Kappa", "Κ"),
-        gl("lambda", "λ"), gl("Lambda", "Λ"),
-        gl("mu", "μ"), gl("Mu", "Μ"),
-        gl("nu", "ν"), gl("Nu", "Ν"),
-        gl("xi", "ξ"), gl("Xi", "Ξ"),
-        gl("pi", "π"), gl("Pi", "Π"),
-        gl("varpi", "ϖ"),
-        gl("rho", "ρ"), gl("Rho", "Ρ"),
-        gl("varrho", "ϱ"),
-        gl("sigma", "σ"), gl("Sigma", "Σ"),
-        gl("varsigma", "ς"),
-        gl("tau", "τ"), gl("Tau", "Τ"),
-        gl("upsilon", "υ"), gl("Upsilon", "Υ"),
-        gl("phi", "ϕ"), gl("Phi", "Φ"),
-        gl("varphi", "φ"),
-        gl("chi", "χ"), gl("Chi", "Χ"),
-        gl("psi", "ψ"), gl("Psi", "Ψ"),
-        gl("omega", "ω"), gl("Omega", "Ω")
+        gl("alpha", "α"), gl("beta", "β"), gl("gamma", "γ"), gl("delta", "δ"),
+        gl("epsilon", "ϵ"), gl("varepsilon", "ε"), gl("zeta", "ζ"), gl("eta", "η"),
+        gl("theta", "θ"), gl("vartheta", "ϑ"), gl("iota", "ι"), gl("kappa", "κ"),
+        gl("lambda", "λ"), gl("mu", "μ"), gl("nu", "ν"), gl("xi", "ξ"),
+        gl("pi", "π"), gl("varpi", "ϖ"), gl("rho", "ρ"), gl("varrho", "ϱ"),
+        gl("sigma", "σ"), gl("varsigma", "ς"), gl("tau", "τ"), gl("upsilon", "υ"),
+        gl("phi", "ϕ"), gl("varphi", "φ"), gl("chi", "χ"), gl("psi", "ψ"),
+        gl("omega", "ω"),
+        gl("Alpha", "Α"), gl("Beta", "Β"), gl("Gamma", "Γ"), gl("Delta", "Δ"),
+        gl("Zeta", "Ζ"), gl("Eta", "Η"), gl("Theta", "Θ"), gl("Iota", "Ι"),
+        gl("Kappa", "Κ"), gl("Lambda", "Λ"), gl("Mu", "Μ"), gl("Nu", "Ν"),
+        gl("Xi", "Ξ"), gl("Pi", "Π"), gl("Rho", "Ρ"), gl("Sigma", "Σ"),
+        gl("Tau", "Τ"), gl("Upsilon", "Υ"), gl("Phi", "Φ"), gl("Chi", "Χ"),
+        gl("Psi", "Ψ"), gl("Omega", "Ω")
     )
 
     private val operators = listOf(
