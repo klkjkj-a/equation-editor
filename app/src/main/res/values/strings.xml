@@ -21,6 +21,8 @@
     <string name="struct_prod">连乘</string>
     <string name="struct_int">积分</string>
     <string name="struct_iint">二重积分</string>
+    <string name="struct_oint">环路积分</string>
+    <string name="struct_oiint">闭曲面积分</string>
     <string name="struct_limit">极限</string>
     <string name="struct_matrix">矩阵</string>
     <string name="struct_cases">方程组</string>
