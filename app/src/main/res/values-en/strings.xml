@@ -21,6 +21,8 @@
     <string name="struct_prod">Product</string>
     <string name="struct_int">Integral</string>
     <string name="struct_iint">Double integral</string>
+    <string name="struct_oint">Contour integral</string>
+    <string name="struct_oiint">Closed surface integral</string>
     <string name="struct_limit">Limit</string>
     <string name="struct_matrix">Matrix</string>
     <string name="struct_cases">Cases</string>
