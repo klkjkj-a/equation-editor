@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">EquationEditor</string>
+    <string name="app_name">Equation&#8203;Editor</string>
 
     <string name="cat_functions">Functions</string>
     <string name="cat_functions2">Limits &amp; Operators</string>
