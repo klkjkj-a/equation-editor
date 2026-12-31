@@ -35,7 +35,10 @@ object PaletteData {
         fn("ln"), fn("log"), fn("exp"), fn("lg"),
         fn("sin"), fn("cos"), fn("tan"), fn("csc"), fn("sec"), fn("cot"),
         fn("sinh"), fn("cosh"), fn("tanh"), fn("coth"),
-        fn("arcsin"), fn("arccos"), fn("arctan"), fn("arccsc"), fn("arcsec"), fn("arccot"),
+        fn("arcsin"), fn("arccos"), fn("arctan"),
+        PaletteEntry("arccsc", "\\operatorname{arccsc} #"),
+        PaletteEntry("arcsec", "\\operatorname{arcsec} #"),
+        PaletteEntry("arccot", "\\operatorname{arccot} #"),
         PaletteEntry("argsinh", "\\operatorname{argsinh} #"),
         PaletteEntry("argcosh", "\\operatorname{argcosh} #"),
         PaletteEntry("argtanh", "\\operatorname{argtanh} #")
