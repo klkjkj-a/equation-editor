@@ -42,6 +42,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -117,7 +118,8 @@ fun EditorScreen(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val chipsBackground = if (isDark) Color(0xFF1E3A2A) else Color(0xFFC8E6C9)
+    val chipsBackground = if (isDark) Color(0xFF2E2E2E) else Color(0xFFE0E0E0)
+    val gridBackground = if (isDark) Color(0xFF1B2836) else Color(0xFFE3F2FD)
 
     fun toast(message: String) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
@@ -390,6 +392,7 @@ fun EditorScreen(
                             onSelectCategory = { selectedCategory = it },
                             onInsert = { insertSnippet(it) },
                             chipsBackground = chipsBackground,
+                            gridBackground = gridBackground,
                             modifier = Modifier
                                 .width(300.dp)
                                 .fillMaxHeight()
@@ -400,11 +403,13 @@ fun EditorScreen(
                         SourceField(source, onSourceChange, Modifier.weight(1f))
                         Spacer(Modifier.height(8.dp))
                         Preview(renderer, renderError, Modifier.weight(1f))
+                        Spacer(Modifier.height(8.dp))
                         PalettePanel(
                             selectedCategory = selectedCategory,
                             onSelectCategory = { selectedCategory = it },
                             onInsert = { insertSnippet(it) },
                             chipsBackground = chipsBackground,
+                            gridBackground = gridBackground,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(2f)
@@ -461,6 +466,7 @@ private fun PalettePanel(
     onSelectCategory: (Int) -> Unit,
     onInsert: (String) -> Unit,
     chipsBackground: Color,
+    gridBackground: Color,
     modifier: Modifier = Modifier
 ) {
     val categories = PaletteData.categories
@@ -468,6 +474,10 @@ private fun PalettePanel(
     val first = categories.take(half)
     val second = categories.drop(half)
     val gridState = rememberLazyGridState()
+    val chipColors = FilterChipDefaults.filterChipColors(
+        selectedContainerColor = MaterialTheme.colorScheme.primary,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+    )
 
     LaunchedEffect(selectedCategory) {
         gridState.scrollToItem(0)
@@ -487,7 +497,8 @@ private fun PalettePanel(
                         FilterChip(
                             selected = i == selectedCategory,
                             onClick = { onSelectCategory(i) },
-                            label = { Text(stringResource(category.titleRes)) }
+                            label = { Text(stringResource(category.titleRes)) },
+                            colors = chipColors
                         )
                     }
                 }
@@ -497,7 +508,8 @@ private fun PalettePanel(
                         FilterChip(
                             selected = index == selectedCategory,
                             onClick = { onSelectCategory(index) },
-                            label = { Text(stringResource(category.titleRes)) }
+                            label = { Text(stringResource(category.titleRes)) },
+                            colors = chipColors
                         )
                     }
                 }
@@ -511,7 +523,7 @@ private fun PalettePanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .background(MaterialTheme.colorScheme.surfaceContainerLow),
+                .background(gridBackground),
             contentPadding = PaddingValues(8.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
