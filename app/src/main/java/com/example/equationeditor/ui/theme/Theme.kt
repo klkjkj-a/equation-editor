@@ -10,15 +10,15 @@ import androidx.compose.ui.graphics.Color
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Color(0xFF90CAF9),
+    secondary = Color(0xFFB0BEC5),
+    tertiary = Color(0xFF80DEEA)
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
+    primary = Color(0xFF0D47A1),
+    secondary = Color(0xFF546E7A),
+    tertiary = Color(0xFF00838F),
     background = Color.White,
     surface = Color.White
 )
