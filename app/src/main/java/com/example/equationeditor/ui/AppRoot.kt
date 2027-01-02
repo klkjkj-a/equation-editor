@@ -33,6 +33,7 @@ fun EquationEditorApp(initialSource: String? = null) {
             EditorScreen(
                 source = source,
                 onSourceChange = { source = it },
+                themeMode = themeMode,
                 onThemeModeChange = {
                     themeMode = it
                     Settings.saveThemeMode(context, it)

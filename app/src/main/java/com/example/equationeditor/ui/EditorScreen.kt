@@ -5,7 +5,19 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -80,6 +92,7 @@ private fun Color.toHexString(): String {
 fun EditorScreen(
     source: TextFieldValue,
     onSourceChange: (TextFieldValue) -> Unit,
+    themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit
 ) {
     val context = LocalContext.current
@@ -90,11 +103,18 @@ fun EditorScreen(
     var exportMenuOpen by remember { mutableStateOf(false) }
     var themeMenuOpen by remember { mutableStateOf(false) }
     var selectedCategory by rememberSaveable { mutableStateOf(0) }
+    var copyFlash by remember { mutableStateOf(false) }
+    var clearFlash by remember { mutableStateOf(false) }
 
     var pendingPng by remember { mutableStateOf<Bitmap?>(null) }
     var pendingPdf by remember { mutableStateOf<Bitmap?>(null) }
 
     val equationColorHex = MaterialTheme.colorScheme.onSurface.toHexString()
+    val isDark = when (themeMode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
 
     fun toast(message: String) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
@@ -112,6 +132,20 @@ fun EditorScreen(
             delay(180)
             renderError = null
             renderer.render(source.text, colorHex = equationColorHex)
+        }
+    }
+
+    LaunchedEffect(copyFlash) {
+        if (copyFlash) {
+            delay(1000)
+            copyFlash = false
+        }
+    }
+
+    LaunchedEffect(clearFlash) {
+        if (clearFlash) {
+            delay(1000)
+            clearFlash = false
         }
     }
 
@@ -170,10 +204,16 @@ fun EditorScreen(
             context.getString(R.string.action_copy_source)
         )
         toast(context.getString(R.string.copied))
+        copyFlash = true
     }
 
     fun clearSource() {
+        if (source.text.isBlank()) {
+            toast(context.getString(R.string.empty_input))
+            return
+        }
         onSourceChange(TextFieldValue(""))
+        clearFlash = true
     }
 
     fun exportPng(scale: Float, transparent: Boolean) {
@@ -252,12 +292,22 @@ fun EditorScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
-                    TextButton(onClick = { copySource() }) { Text(stringResource(R.string.action_copy)) }
-                    TextButton(onClick = { clearSource() }) { Text(stringResource(R.string.action_clear)) }
+                    SmallIconButton(
+                        painter = painterResource(if (copyFlash) R.drawable.ic_check else R.drawable.ic_copy),
+                        contentDescription = stringResource(R.string.action_copy),
+                        onClick = { copySource() }
+                    )
+                    SmallIconButton(
+                        painter = painterResource(if (clearFlash) R.drawable.ic_check else R.drawable.ic_delete),
+                        contentDescription = stringResource(R.string.action_clear),
+                        onClick = { clearSource() }
+                    )
                     Box {
-                        TextButton(onClick = { exportMenuOpen = true }) {
-                            Text(stringResource(R.string.action_export))
-                        }
+                        SmallIconButton(
+                            painter = painterResource(R.drawable.ic_share),
+                            contentDescription = stringResource(R.string.action_export),
+                            onClick = { exportMenuOpen = true }
+                        )
                         DropdownMenu(
                             expanded = exportMenuOpen,
                             onDismissRequest = { exportMenuOpen = false }
@@ -289,9 +339,11 @@ fun EditorScreen(
                         }
                     }
                     Box {
-                        TextButton(onClick = { themeMenuOpen = true }) {
-                            Text(stringResource(R.string.theme_brightness))
-                        }
+                        SmallIconButton(
+                            painter = painterResource(if (isDark) R.drawable.ic_dark else R.drawable.ic_light),
+                            contentDescription = stringResource(R.string.theme_brightness),
+                            onClick = { themeMenuOpen = true }
+                        )
                         DropdownMenu(
                             expanded = themeMenuOpen,
                             onDismissRequest = { themeMenuOpen = false }
@@ -382,7 +434,8 @@ private fun Preview(renderer: EquationWebView, error: String?, modifier: Modifie
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .background(surface)
+                .background(surface, RoundedCornerShape(4.dp))
+                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(4.dp))
         )
         if (error != null) {
             Text(
@@ -441,6 +494,7 @@ private fun PalettePanel(
                 }
             }
         }
+        HorizontalDivider()
         val entries = categories.getOrElse(selectedCategory) { categories.first() }.entries
         LazyVerticalGrid(
             state = gridState,
@@ -474,6 +528,27 @@ private fun PaletteButton(entry: PaletteEntry, onInsert: (String) -> Unit) {
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
             fontSize = 13.sp
+        )
+    }
+}
+
+@Composable
+private fun SmallIconButton(
+    painter: Painter,
+    contentDescription: String?,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            painter = painter,
+            contentDescription = contentDescription,
+            modifier = Modifier.size(22.dp)
         )
     }
 }
