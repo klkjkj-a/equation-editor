@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -115,6 +117,7 @@ fun EditorScreen(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
+    val chipsBackground = if (isDark) Color(0xFF1E3A2A) else Color(0xFFC8E6C9)
 
     fun toast(message: String) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
@@ -378,6 +381,7 @@ fun EditorScreen(
                     Row(Modifier.fillMaxSize()) {
                         Column(Modifier.weight(1f).fillMaxHeight()) {
                             SourceField(source, onSourceChange, Modifier.weight(1f))
+                            Spacer(Modifier.height(8.dp))
                             Preview(renderer, renderError, Modifier.weight(1f))
                         }
                         VerticalDivider()
@@ -385,6 +389,7 @@ fun EditorScreen(
                             selectedCategory = selectedCategory,
                             onSelectCategory = { selectedCategory = it },
                             onInsert = { insertSnippet(it) },
+                            chipsBackground = chipsBackground,
                             modifier = Modifier
                                 .width(300.dp)
                                 .fillMaxHeight()
@@ -393,11 +398,13 @@ fun EditorScreen(
                 } else {
                     Column(Modifier.fillMaxSize()) {
                         SourceField(source, onSourceChange, Modifier.weight(1f))
+                        Spacer(Modifier.height(8.dp))
                         Preview(renderer, renderError, Modifier.weight(1f))
                         PalettePanel(
                             selectedCategory = selectedCategory,
                             onSelectCategory = { selectedCategory = it },
                             onInsert = { insertSnippet(it) },
+                            chipsBackground = chipsBackground,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(2f)
@@ -453,6 +460,7 @@ private fun PalettePanel(
     selectedCategory: Int,
     onSelectCategory: (Int) -> Unit,
     onInsert: (String) -> Unit,
+    chipsBackground: Color,
     modifier: Modifier = Modifier
 ) {
     val categories = PaletteData.categories
@@ -469,6 +477,7 @@ private fun PalettePanel(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(chipsBackground)
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 8.dp, vertical = 2.dp)
         ) {
@@ -501,7 +510,8 @@ private fun PalettePanel(
             columns = GridCells.Adaptive(minSize = 92.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
+                .weight(1f)
+                .background(MaterialTheme.colorScheme.surfaceContainerLow),
             contentPadding = PaddingValues(8.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
