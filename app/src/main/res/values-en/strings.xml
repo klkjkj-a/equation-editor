@@ -59,7 +59,7 @@
     <string name="export_copy_image">Copy image</string>
     <string name="export_share">Share image</string>
 
-    <string name="hint_source">Type LaTeX here, e.g. \frac{1}{2}</string>
+    <string name="hint_source">Type LaTeX here, e.g. \\frac{1}{2}</string>
     <string name="error_label">Error</string>
 
     <string name="theme_system">System</string>
