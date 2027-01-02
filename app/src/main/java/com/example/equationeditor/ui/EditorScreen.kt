@@ -118,8 +118,8 @@ fun EditorScreen(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val chipsBackground = if (isDark) Color(0xFF2E2E2E) else Color(0xFFE0E0E0)
-    val gridBackground = if (isDark) Color(0xFF1B2836) else Color(0xFFE3F2FD)
+    val chipsBackground = if (isDark) Color(0xFF242424) else Color(0xFFE0E0E0)
+    val gridBackground = if (isDark) Color(0xFF3A3A3A) else Color(0xFFF2F2F2)
 
     fun toast(message: String) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
@@ -142,14 +142,14 @@ fun EditorScreen(
 
     LaunchedEffect(copyFlash) {
         if (copyFlash) {
-            delay(1000)
+            delay(2000)
             copyFlash = false
         }
     }
 
     LaunchedEffect(clearFlash) {
         if (clearFlash) {
-            delay(1000)
+            delay(2000)
             clearFlash = false
         }
     }
@@ -315,7 +315,8 @@ fun EditorScreen(
                         )
                         DropdownMenu(
                             expanded = exportMenuOpen,
-                            onDismissRequest = { exportMenuOpen = false }
+                            onDismissRequest = { exportMenuOpen = false },
+                            containerColor = MaterialTheme.colorScheme.surface
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.export_png_transparent_2x)) },
@@ -351,7 +352,8 @@ fun EditorScreen(
                         )
                         DropdownMenu(
                             expanded = themeMenuOpen,
-                            onDismissRequest = { themeMenuOpen = false }
+                            onDismissRequest = { themeMenuOpen = false },
+                            containerColor = MaterialTheme.colorScheme.surface
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.theme_light)) },
@@ -393,6 +395,7 @@ fun EditorScreen(
                             onInsert = { insertSnippet(it) },
                             chipsBackground = chipsBackground,
                             gridBackground = gridBackground,
+                            isDark = isDark,
                             modifier = Modifier
                                 .width(300.dp)
                                 .fillMaxHeight()
@@ -410,6 +413,7 @@ fun EditorScreen(
                             onInsert = { insertSnippet(it) },
                             chipsBackground = chipsBackground,
                             gridBackground = gridBackground,
+                            isDark = isDark,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(2f)
@@ -432,7 +436,8 @@ private fun SourceField(
         onValueChange = onSourceChange,
         modifier = modifier.fillMaxSize(),
         placeholder = { Text(stringResource(R.string.hint_source)) },
-        textStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 15.sp)
+        textStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 15.sp),
+        shape = RoundedCornerShape(8.dp)
     )
 }
 
@@ -446,8 +451,8 @@ private fun Preview(renderer: EquationWebView, error: String?, modifier: Modifie
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .background(surface, RoundedCornerShape(4.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(4.dp))
+                .background(surface, RoundedCornerShape(8.dp))
+                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
         )
         if (error != null) {
             Text(
@@ -467,6 +472,7 @@ private fun PalettePanel(
     onInsert: (String) -> Unit,
     chipsBackground: Color,
     gridBackground: Color,
+    isDark: Boolean,
     modifier: Modifier = Modifier
 ) {
     val categories = PaletteData.categories
@@ -475,8 +481,8 @@ private fun PalettePanel(
     val second = categories.drop(half)
     val gridState = rememberLazyGridState()
     val chipColors = FilterChipDefaults.filterChipColors(
-        selectedContainerColor = MaterialTheme.colorScheme.primary,
-        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+        selectedContainerColor = if (isDark) Color(0xFF1E88E5) else MaterialTheme.colorScheme.primary,
+        selectedLabelColor = Color.White
     )
 
     LaunchedEffect(selectedCategory) {
@@ -498,7 +504,8 @@ private fun PalettePanel(
                             selected = i == selectedCategory,
                             onClick = { onSelectCategory(i) },
                             label = { Text(stringResource(category.titleRes)) },
-                            colors = chipColors
+                            colors = chipColors,
+                            shape = RoundedCornerShape(6.dp)
                         )
                     }
                 }
@@ -509,7 +516,8 @@ private fun PalettePanel(
                             selected = index == selectedCategory,
                             onClick = { onSelectCategory(index) },
                             label = { Text(stringResource(category.titleRes)) },
-                            colors = chipColors
+                            colors = chipColors,
+                            shape = RoundedCornerShape(6.dp)
                         )
                     }
                 }
@@ -542,7 +550,8 @@ private fun PaletteButton(entry: PaletteEntry, onInsert: (String) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp),
-        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp)
+        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
+        shape = RoundedCornerShape(8.dp)
     ) {
         Text(
             text = if (entry.labelRes != 0) stringResource(entry.labelRes) else entry.label,
