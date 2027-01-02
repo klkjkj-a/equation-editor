@@ -59,7 +59,7 @@
     <string name="export_copy_image">复制图片</string>
     <string name="export_share">分享图片</string>
 
-    <string name="hint_source">在此输入 LaTeX，例如 \frac{1}{2}</string>
+    <string name="hint_source">在此输入 LaTeX，例如 \\frac{1}{2}</string>
     <string name="error_label">错误</string>
 
     <string name="theme_system">跟随系统</string>
